@@ -9,15 +9,32 @@
     "node": ">=26"
   },
   "scripts": {
-    "check": "node check-example.ts",
-    "test": "node --test check-example.test.ts",
-    "typecheck": "tsc",
-    "lint": "biome check --error-on-warnings .",
-    "format": "biome format --write ."
+    "check": "npm test && node check-example.ts",
+    "test": "npm run typecheck && npm run lint && npm run format && npm run spell && npm run ls-lint && npm run unused && npm run test:unit",
+    "test:unit": "node --test check-example.test.ts",
+    "typecheck": "node node_modules/typescript-compiler/bin/tsc -p tsconfig.json --pretty false",
+    "lint": "eslint --max-warnings 0 \"**/*.ts\"",
+    "format": "prettier --check \"**/*.{ts,mts,js,mjs,json,yml,yaml}\"",
+    "format:write": "prettier --write \"**/*.{ts,mts,js,mjs,json,yml,yaml}\"",
+    "spell": "cspell --no-progress --no-summary \"**/*.ts\"",
+    "ls-lint": "ls-lint",
+    "unused": "knip --no-progress"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "@eslint/js": "10.0.1",
+    "@ls-lint/ls-lint": "2.3.2",
+    "@types/node": "26.6.11",
+    "cspell": "10.7.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-functional": "10.0.1",
+    "eslint-plugin-security": "4.2.1",
+    "eslint-plugin-simple-import-sort": "14.0.0",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "jiti": "2.7.0",
+    "knip": "6.54.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-compiler": "npm:typescript@7.0.2",
+    "typescript-eslint": "8.75.0"
   }
 }
