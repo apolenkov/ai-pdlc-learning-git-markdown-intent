@@ -1,11 +1,9 @@
-# Checks the outside addresses in the Markdown files every day and on demand.
+# Checks the outside addresses in the Markdown files on demand.
 # It is a workflow of its own: an outside site being down turns this run red and
 # leaves the check badge in README alone. Local links are checked by check.yml.
 name: external-links
 
 on:
-  schedule:
-    - cron: '41 5 * * *'
   workflow_dispatch:
 
 permissions:
