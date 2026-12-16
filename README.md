@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/github/license/apolenkov/ai-pdlc-learning-git-markdown-intent)](LICENSE)
 
 Учебный проект к шагу "Markdown, Git, GitLab" курса "Учебный маршрут анализа":
-[Страница шага в курсе](https://apolenkov.github.io/ai-pdlc-learning/guides/p2-git.html)
+[Страница шага в курсе](https://apolenkov.github.io/ai-pdlc-learning-site/ru/guides/p2-git.html)
 
 > **In English.** A worked example for a Russian-language course on requirements work with AI agents.
 > The learner adds one rule to `intent.md` on a branch, answers a review comment in the same merge
@@ -72,7 +72,7 @@ npm run typecheck && npm run lint && npm test && npm run check
 
 ## Как сделан проект
 
-Это учебный пример к шагу ["Markdown, Git, GitLab"](https://apolenkov.github.io/ai-pdlc-learning/ru/guides/p2-git.html) курса. Репозиторий на GitHub создан 2026-11-23. На коммите `c2f54ab` (2026-12-06) все коммиты после PR #1 (2026-11-25) пришли в `main` через pull request. Слито 5 PR, каждый слил аккаунт `apolenkov`. Пять коммитов до PR #1, датированные с 2026-10-10 по 2026-11-23, вошли в `main` без pull request.
+Это учебный пример к шагу ["Markdown, Git, GitLab"](https://apolenkov.github.io/ai-pdlc-learning-site/ru/guides/p2-git.html) курса. Репозиторий на GitHub создан 2026-11-23. На коммите `c2f54ab` (2026-12-06) все коммиты после PR #1 (2026-11-25) пришли в `main` через pull request. Слито 5 PR, каждый слил аккаунт `apolenkov`. Пять коммитов до PR #1, датированные с 2026-10-10 по 2026-11-23, вошли в `main` без pull request.
 
 Часть коммитов подготовили вместе с агентом Claude: на том же коммите четыре из 10 коммитов в `main` несут трейлер `Co-Authored-By: Claude` (`b0735e6`, `d455d7d`, `0c8dc28` и слитый PR #5). По истории git нельзя сказать, как написаны остальные шесть. [REVIEW.md](REVIEW.md) (PR #3, 2026-12-04) требует, чтобы ревью делал не автор изменения: замечания пишет ревьюер, исправляет автор.
 
