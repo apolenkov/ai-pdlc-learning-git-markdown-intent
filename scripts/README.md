@@ -33,12 +33,11 @@ example     o------o-----------o----------------------->  intent.md: main + fina
   and against the merge base, as GitHub's three-dot Compare shows it. A squash-merged fix on `main`
   followed by a merge of `main` into the example keeps both green; a cherry-picked fix or a
   maintainer file on the example fails the second check.
-- **Warn on the pull request, fail after it.** An `intent.md` fix in `main` always meets an example that has not
-  merged `main` yet. On `pull_request` that one result is a `WARN`, for any pull request while the example lags, and only while the
-  example is still sound against its own merge base (the Compare check passes). The same state on a push to `main`,
-  a scheduled or a manual run, and a local run, fails, so the badge stays red until the maintainer merges `main`
-  into the example. A stray file or a cherry-picked
-  fix fails everywhere. This is what lets `check` be a required status check.
+- **Warn on a pull request event, fail otherwise.** An `intent.md` fix in `main` always meets an example that has not
+  merged `main` yet. When check runs with `GITHUB_EVENT_NAME=pull_request`, that one result is a `WARN`, for any pull request while the example lags, and only while the
+  example is still sound against its own merge base (the Compare check passes). On a manual run, a local run and any other event this state fails, so the maintainer merges `main`
+  into the example before the next check. A stray file or a cherry-picked
+  fix fails everywhere. The workflow itself runs only on manual dispatch.
 - **Validated input.** `example.json` is read by `readExample` and `parseExample`: a JSON syntax error, a missing or mistyped field, a target
   section outside the required sections, or equal draft and final items stop the run with `example.json` named
   (and the field, except for a syntax error).
@@ -66,13 +65,10 @@ example     o------o-----------o----------------------->  intent.md: main + fina
 
 ## Limits
 
-- A push to `example/limit-rows` runs the workflow from that push, so it starts only once the
-  branch carries the workflow, after `main` has been merged into it. Until then the daily run or a
-  manual one checks the example.
-- The README badge shows the status of `main`. After an `intent.md` fix, re-run the workflow on
-  `main` once the example is merged (CONTRIBUTING.md).
-- GitHub disables scheduled runs in a public repository after 60 days without activity. Re-enable
-  the workflow in Actions if that happens.
+- The workflow runs only when dispatched manually (`gh workflow run check.yml`), or locally with
+  `npm run check`; a push to `example/limit-rows` does not start it.
+- After an `intent.md` fix, merge `main` into `example/limit-rows` and run the workflow on `main`
+  once (CONTRIBUTING.md).
 - Forks skip CI: after the lesson a learner's `main` already has the limit.
 
 ```sh
