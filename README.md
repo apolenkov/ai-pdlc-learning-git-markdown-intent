@@ -52,9 +52,9 @@ GitHub и GitLab подставляют шаблон в описание зап�
 
 - в `main` есть разделы "Проблема", "Границы", "Задача", а предела выгрузки нет;
 - первый коммит ученика добавляет черновой пункт в "Границы", второй заменяет его итоговым, других файлов они не меняют;
-- `intent.md` в примере совпадает с `intent.md` из `main`, к которому добавлен итоговый пункт (пока пример отстает от `main`, в PR это предупреждение, а на `main` ошибка: пример догоняет `main` после слияния правки `intent.md`);
+- `intent.md` в примере совпадает с `intent.md` из `main`, к которому добавлен итоговый пункт (пока пример отстает от `main`, ручной запуск `gh workflow run check.yml --ref <ветка>` и локальный `npm run check` завершаются ошибкой; `WARN` возможен только при `GITHUB_EVENT_NAME=pull_request`, а `check.yml` на PR не запускается; пример догоняет `main` после слияния правки `intent.md`);
 - сравнение `main...example/limit-rows` показывает только этот пункт;
-- ссылки и якоря в Markdown открываются. Внешние адреса проверяет отдельный workflow [links.yml](.github/workflows/links.yml) по ручному запуску (`gh workflow run links.yml`): сбой чужого сайта не останавливает PR.
+- ссылки и якоря в Markdown открываются. Внешние адреса проверяет отдельный workflow [links.yml](.github/workflows/links.yml) по ручному запуску (`gh workflow run links.yml`): сбой чужого сайта не роняет `check.yml`.
 
 Пункты, раздел и ветка записаны в [`scripts/example.json`](scripts/example.json), код лежит в
 [`scripts/check-example.ts`](scripts/check-example.ts), устройство проверки описано в

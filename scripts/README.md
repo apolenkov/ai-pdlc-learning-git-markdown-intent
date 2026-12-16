@@ -14,15 +14,15 @@ example     o------o-----------o----------------------->  intent.md: main + fina
 
 ## What it checks
 
-| Check                                                           | Why                                                                                                           |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| README quotes the draft and the final item, in any quotes       | learners compare their work with these lines                                                                  |
-| `main`: sections present, neither item yet                      | the exercise must start from scratch                                                                          |
-| two learner commits, only `intent.md` touched                   | the lesson teaches edit, review, fix in one request                                                           |
-| learner 1 inserts the draft into the section                    | same                                                                                                          |
-| learner 2 directly follows and replaces that line               | same                                                                                                          |
-| final `intent.md` = `main` + the final item in the section      | the example still matches the current `main`; on a pull request a stale example is only a warning (see below) |
-| `main...example`: only `intent.md`, merge base + the final item | the Compare link in README shows exactly one rule                                                             |
+| Check                                                           | Why                                                                                                                                |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| README quotes the draft and the final item, in any quotes       | learners compare their work with these lines                                                                                       |
+| `main`: sections present, neither item yet                      | the exercise must start from scratch                                                                                               |
+| two learner commits, only `intent.md` touched                   | the lesson teaches edit, review, fix in one request                                                                                |
+| learner 1 inserts the draft into the section                    | same                                                                                                                               |
+| learner 2 directly follows and replaces that line               | same                                                                                                                               |
+| final `intent.md` = `main` + the final item in the section      | the example still matches the current `main`; when `GITHUB_EVENT_NAME=pull_request`, a stale example is only a warning (see below) |
+| `main...example`: only `intent.md`, merge base + the final item | the Compare link in README shows exactly one rule                                                                                  |
 
 ## Design decisions
 
