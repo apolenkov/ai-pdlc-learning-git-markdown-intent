@@ -22,5 +22,5 @@
     "verbatimModuleSyntax": true,
     "types": ["node"]
   },
-  "include": ["*.ts"]
+  "include": ["*.ts", ".dependency-cruiser.ts"]
 }
