@@ -19,10 +19,7 @@ const config: IConfiguration = {
     },
   ],
   options: {
-    // Tool configuration files are outside the checked module graph.
-    exclude: { path: "^(eslint\\.config\\.ts|prettier\\.config\\.ts|knip\\.ts)$" },
     tsPreCompilationDeps: true,
-    tsConfig: { fileName: "tsconfig.json" },
     doNotFollow: { path: "node_modules" },
   },
 };
