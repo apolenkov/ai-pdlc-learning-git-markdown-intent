@@ -37,7 +37,7 @@ example     o------o-----------o----------------------->  intent.md: main + fina
   merged `main` yet. When check runs with `GITHUB_EVENT_NAME=pull_request`, that one result is a `WARN`, for any pull request while the example lags, and only while the
   example is still sound against its own merge base (the Compare check passes). On a manual run, a local run and any other event this state fails, so the maintainer merges `main`
   into the example before the next check. A stray file or a cherry-picked
-  fix fails everywhere. The workflow itself runs only on manual dispatch.
+  fix fails everywhere. The workflow runs on pull requests to `main` and on manual dispatch.
 - **Validated input.** `example.json` is read by `readExample` and `parseExample`: a JSON syntax error, a missing or mistyped field, a target
   section outside the required sections, or equal draft and final items stop the run with `example.json` named
   (and the field, except for a syntax error).
@@ -65,8 +65,8 @@ example     o------o-----------o----------------------->  intent.md: main + fina
 
 ## Limits
 
-- The workflow runs only when dispatched manually (`gh workflow run check.yml`), or locally with
-  `npm run check`; a push to `example/limit-rows` does not start it.
+- The workflow runs on pull requests to `main` and when dispatched manually (`gh workflow run check.yml`),
+  or locally with `npm run check`; a push to `example/limit-rows` or `main` does not start it.
 - After an `intent.md` fix, merge `main` into `example/limit-rows` and run the workflow on `main`
   once (CONTRIBUTING.md).
 - Forks skip CI: after the lesson a learner's `main` already has the limit.
