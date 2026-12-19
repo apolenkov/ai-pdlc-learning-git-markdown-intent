@@ -10,7 +10,7 @@
   },
   "scripts": {
     "check": "npm test && node check-example.ts",
-    "test": "npm run typecheck && npm run lint && npm run lint:md && npm run format && npm run format:md && npm run spell && npm run ls-lint && npm run layers && npm run unused && npm run copies && npm run test:unit",
+    "test": "npm run typecheck && npm run lint && npm run lint:md && npm run format && npm run format:md && npm run spell && npm run ls-lint && npm run standards:verify && npm run layers && npm run unused && npm run copies && npm run test:unit",
     "test:unit": "node --test --experimental-test-coverage --test-coverage-include=check-example.ts --test-coverage-include-all --test-coverage-lines=99 check-example.test.ts",
     "typecheck": "node node_modules/typescript-compiler/bin/tsc -p tsconfig.json --pretty false",
     "lint": "eslint --max-warnings 0 \"**/*.ts\"",
@@ -22,7 +22,8 @@
     "layers": "depcruise --config .dependency-cruiser.ts .",
     "ls-lint": "ls-lint",
     "unused": "knip --no-progress",
-    "copies": "jscpd --format typescript --min-lines 8 --min-tokens 30 --threshold 0 --reporters console ."
+    "copies": "jscpd --config standards/jscpd.json --format typescript --reporters console .",
+    "standards:verify": "node standards/verify-hash.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

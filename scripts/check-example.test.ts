@@ -164,7 +164,7 @@ const runCli = (cwd: string, extra: NodeJS.ProcessEnv = {}) =>
     encoding: "utf8",
   });
 
-describe("checks on line arrays", () => {
+await describe("checks on line arrays", () => {
   test("the lesson passes", () => {
     assert.equal(problems(checkExample(example, lesson())), "");
   });
@@ -181,7 +181,7 @@ describe("checks on line arrays", () => {
   });
 });
 
-describe("main and learner commits", () => {
+await describe("main and learner commits", () => {
   test("main must keep its sections and have no limit yet", () => {
     const renamed = START.map((line) => (line === "## Задача" ? "## Тикет" : line));
     assert.match(
@@ -202,7 +202,7 @@ describe("main and learner commits", () => {
   });
 });
 
-describe("the first learner commit", () => {
+await describe("the first learner commit", () => {
   test("the first commit adds the draft inside the section", () => {
     const outside = withItem(START, example.draft, "В CSV попадают все строки отчета.");
     const early = [
@@ -221,7 +221,7 @@ describe("the first learner commit", () => {
   });
 });
 
-describe("the second learner commit", () => {
+await describe("the second learner commit", () => {
   test("the second commit directly follows and replaces the draft", () => {
     const appended = [
       commit({ sha: "a", parent: "base", before: START, after: DRAFT }),
@@ -236,7 +236,7 @@ describe("the second learner commit", () => {
   });
 });
 
-describe("the final intent.md", () => {
+await describe("the final intent.md", () => {
   test("the final intent.md is main plus the item", () => {
     const moved = START.map((line) => line.replace(PILOT_001, PILOT_002));
     assert.match(
@@ -265,7 +265,7 @@ describe("the final intent.md", () => {
   });
 });
 
-describe("the compare view and line helpers", () => {
+await describe("the compare view and line helpers", () => {
   test("the compare view shows only the final item in intent.md", () => {
     const stray = {
       ...lesson(),
@@ -326,7 +326,7 @@ test("GitHub and GitLab get the same request template", () => {
   );
 });
 
-describe("Git repositories: the course layout", () => {
+await describe("Git repositories: the course layout", () => {
   afterEach(cleanup);
 
   test("the course layout passes, also on a detached merge commit", () => {
@@ -349,7 +349,7 @@ describe("Git repositories: the course layout", () => {
   });
 });
 
-describe("Git repositories: intent.md fixes", () => {
+await describe("Git repositories: intent.md fixes", () => {
   afterEach(cleanup);
 
   test("an intent.md fix on main is squash-merged, then main is merged into the example", () => {
@@ -368,7 +368,7 @@ describe("Git repositories: intent.md fixes", () => {
   });
 });
 
-describe("Git repositories: pull request checks", () => {
+await describe("Git repositories: pull request checks", () => {
   afterEach(cleanup);
 
   test("a pull request warns while behind main, and a broken example still fails", () => {
@@ -396,7 +396,7 @@ describe("Git repositories: pull request checks", () => {
   });
 });
 
-describe("Git repositories: working tree", () => {
+await describe("Git repositories: working tree", () => {
   afterEach(cleanup);
 
   test("a run from a subdirectory with diff.relative sees files in the root", () => {
@@ -420,7 +420,7 @@ describe("Git repositories: working tree", () => {
   });
 });
 
-describe("Git repositories: the compare view", () => {
+await describe("Git repositories: the compare view", () => {
   afterEach(cleanup);
 
   test("a maintainer file or a cherry-picked fix on the example shows in compare", () => {
@@ -442,7 +442,7 @@ describe("Git repositories: the compare view", () => {
   });
 });
 
-describe("Git repositories: command line", () => {
+await describe("Git repositories: command line", () => {
   afterEach(cleanup);
 
   test("the command line lists every check and sets the exit code", () => {
@@ -460,7 +460,7 @@ describe("Git repositories: command line", () => {
   });
 });
 
-describe("Git repositories: command line warnings", () => {
+await describe("Git repositories: command line warnings", () => {
   afterEach(cleanup);
 
   test("on a pull request the command line warns and still succeeds", () => {
@@ -476,7 +476,7 @@ describe("Git repositories: command line warnings", () => {
   });
 });
 
-describe("Git repositories: missing history", () => {
+await describe("Git repositories: missing history", () => {
   afterEach(cleanup);
 
   test("a missing branch or a shallow clone fails with a hint", () => {
