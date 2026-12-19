@@ -1,3 +1,11 @@
+> **Архив: репозиторий перенесён.** Комплект «Подготовка «Markdown, Git, GitLab»» теперь — папка [`stages/git-markdown-intent`](https://github.com/apolenkov/ai-pdlc-learning-site/tree/main/stages/git-markdown-intent) репозитория курса [ai-pdlc-learning-site](https://github.com/apolenkov/ai-pdlc-learning-site). Здесь правки больше не принимаются.
+>
+> История сохранена целиком: коммиты в новом репозитории те же, с теми же хэшами, поэтому адреса вида `…/tree/<хэш>` и команды из гайдов работают. Как получить комплект отдельным репозиторием (GitHub или GitLab), не делая fork всего репозитория курса, — в [инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#получите-комплект-отдельным-репозиторием).
+>
+> Здесь остаются ветка упражнения `example/limit-rows`, тег `media-v1` и релиз с демонстрационным GIF (картинка в README ссылается на него). Не удаляйте репозиторий. Как взять ветку в свою выгрузку — [в инструкции](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#ветки-примера).
+>
+> **Archived: this repository moved.** The kit "Preparation: Markdown, Git, GitLab" is now the folder [`stages/git-markdown-intent`](https://github.com/apolenkov/ai-pdlc-learning-site/tree/main/stages/git-markdown-intent) of the course repository [ai-pdlc-learning-site](https://github.com/apolenkov/ai-pdlc-learning-site). Changes are no longer accepted here. The history is kept as it was: the commits in the new repository are the same, with the same hashes. To use the kit as a repository of its own without forking the whole course repository, see the [instructions](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#получите-комплект-отдельным-репозиторием). The exercise branch `example/limit-rows`, the tag `media-v1` and the release with the demo GIF (the README image links to it) stay here. Do not delete this repository. How to fetch the branch into your copy: [instructions](https://github.com/apolenkov/ai-pdlc-learning-site/blob/main/stages/README.md#ветки-примера).
+
 # ai-pdlc-learning-git-markdown-intent
 
 [![License: MIT](https://img.shields.io/github/license/apolenkov/ai-pdlc-learning-git-markdown-intent)](LICENSE)
